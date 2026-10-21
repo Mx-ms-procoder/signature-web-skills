@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Motion Forensics"
+  short_description: "Reverse-engineer animated/WebGL reference sites into specs and verified original builds"
+  default_prompt: "Use $web-motion-forensics to analyse this reference site and write a buildable motion spec."

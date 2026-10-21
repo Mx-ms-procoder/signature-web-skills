@@ -1,0 +1,15 @@
+{
+  "name": "web-motion-forensics-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Capture + analysis tooling for the web-motion-forensics skill",
+  "scripts": {
+    "capture": "node capture.mjs",
+    "gate": "node gate.mjs",
+    "selftest": "node selftest.mjs"
+  },
+  "dependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.58.0"
+  }
+}

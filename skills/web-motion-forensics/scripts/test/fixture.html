@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mf fixture (known ground truth)</title>
+<style>
+  /* Ground truth (asserted by selftest.mjs):
+     smooth scroll lerp 0.1/frame · reveal 1000ms cubic-bezier(0.16,1,0.3,1) (= expo.out) · stagger 80ms
+     parallax speed 0.5 · sticky pin 1 viewport · hover button scale 1.05
+     · 0×0 fixed cursor follower (dot drawn by a child) */
+  .cursor { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 9; }
+  .cursor span { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #ff4d1a; }
+  body { margin: 0; font: 18px/1.5 system-ui, sans-serif; background: #0e0f12; color: #eee; }
+  section { min-height: 100vh; padding: 10vh 8vw; box-sizing: border-box; position: relative; }
+  h1 { font-size: 96px; line-height: 1; margin: 0; }
+  .reveal span { display: inline-block; opacity: 0; transform: translateY(40px); }
+  .parallax { position: absolute; right: 10vw; top: 40vh; width: 30vw; height: 40vh; background: #3b5bff; }
+  .pin-wrap { height: 200vh; }
+  .pin { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; background: #1a1c22; }
+  button { font: inherit; padding: 12px 24px; transition: transform .3s cubic-bezier(0.33,1,0.68,1); }
+  button:hover { transform: scale(1.05); }
+  @media (prefers-reduced-motion: reduce) { .reveal span { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div class="cursor" aria-hidden="true"><span></span></div>
+<header style="position:fixed;top:0;right:0;padding:12px;z-index:5"><a href="#end" style="color:#eee">Navlink</a></header>
+<main>
+  <section><h1>Fixture</h1><button>Hover me</button></section>
+  <section><h2 class="reveal"><span>Known</span> <span>ground</span> <span>truth</span> <span>for</span> <span>motion</span> <span>tests</span></h2><div class="parallax"></div></section>
+  <div class="pin-wrap"><div class="pin"><h2>Pinned section</h2></div></div>
+  <section id="end"><h2>End</h2></section>
+</main>
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Minimal lerp smooth scroller (native scroll position, like Lenis): lerp 0.1 per frame
+  if (!reduce) {
+    let target = scrollY, cur = scrollY;
+    addEventListener('wheel', (e) => { e.preventDefault(); target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + e.deltaY)); }, { passive: false });
+    (function raf() { cur += (target - cur) * 0.1; if (Math.abs(target - cur) < 0.5) cur = target; scrollTo(0, cur); requestAnimationFrame(raf); })();
+  }
+  // Parallax 0.5: element moves at half scroll speed
+  const par = document.querySelector('.parallax');
+  (function p() { const s = par.parentElement.offsetTop; par.style.transform = `translateY(${(scrollY - s) * 0.5}px)`; requestAnimationFrame(p); })();
+  // Reveal: 1000ms expo.out-equivalent, 80ms stagger, triggered at 80% viewport
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting || reduce) return; io.disconnect();
+    [...e.target.children].forEach((s, i) => s.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 1000, delay: i * 80, easing: 'cubic-bezier(0.16,1,0.3,1)', fill: 'forwards' }));
+  }), { rootMargin: '0px 0px -20% 0px' });
+  io.observe(document.querySelector('.reveal'));
+  // Cursor follower: 0×0 fixed anchor, lerp 0.15/frame towards the pointer
+  const cur = document.querySelector('.cursor'); let cx = 0, cy = 0, tx = 0, ty = 0;
+  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; });
+  (function c() { cx += (tx - cx) * 0.15; cy += (ty - cy) * 0.15; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(c); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+node_modules/
+mf-out/
+.taste-skill/
+*.log

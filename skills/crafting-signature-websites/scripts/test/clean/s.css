@@ -1,0 +1,4 @@
+@font-face { font-family: "Barlow"; src: url(b.woff2); }
+body { font-family: "Barlow", sans-serif; background: #ECEDEA; color: #1F2326; }
+a { transition: color .2s; } a:focus-visible { outline: 3px solid #1F5FA6; }
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }

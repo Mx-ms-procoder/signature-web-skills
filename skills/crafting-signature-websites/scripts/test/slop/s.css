@@ -1,0 +1,6 @@
+:root { --primary: #6366f1; --bg: #F4F1EA; --accent: #D97757; }
+body { font-family: Inter, sans-serif; }
+.hero { text-align: center; background: linear-gradient(135deg, #7c3aed, #3b82f6); }
+h1 { background-clip: text; -webkit-background-clip: text; }
+.grid { grid-template-columns: repeat(3, 1fr); }
+.card { transition: transform .3s; }
