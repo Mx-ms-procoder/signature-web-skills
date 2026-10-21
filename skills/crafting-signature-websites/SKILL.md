@@ -1,6 +1,6 @@
 ---
 name: crafting-signature-websites
-description: Use when building or redesigning a website, landing page or 3D/WebGL/three.js experience that must look distinctive and award-level instead of generic or AI-generated ("AI slop", template look, "sieht nach KI aus", "geile Website", "3D Website", "nicht erfrischend"); when deciding on animation, scroll effects, motion graphics, zoom/slide or page transitions, 2D/3D visuals or effects; when studying professional reference sites for trades (Handwerk), SaaS or coaching; also when demo sites for several industries must each look made for their own content.
+description: Use first, before design-taste-frontend, impeccable or animate (it coordinates them), when building or redesigning a website, landing page or 3D/WebGL/three.js experience that must look distinctive and award-level instead of generic or AI-generated ("AI slop", template look, "sieht nach KI aus", "geile Website", "3D Website", "nicht erfrischend"); when deciding on animation, scroll effects, motion graphics, zoom/slide or page transitions, 2D/3D visuals or effects; when studying professional reference sites for trades (Handwerk), SaaS or coaching; also when demo sites for several industries must each look made for their own content.
 ---
 
 # Crafting Signature Websites
