@@ -59,6 +59,9 @@ an und ruft die anderen an den vorgesehenen Stellen auf.
 
 ## Lizenzen
 
-Die Fremd-Skills liegen unverändert mit ihrer Original-Lizenz in ihrem Ordner, siehe
-`THIRD_PARTY_NOTICES.md` (MIT bzw. Apache-2.0). Die Lizenz der eigenen Teile
-(`crafting-signature-websites`, `web-motion-forensics`) ist noch nicht festgelegt.
+Die eigenen Bestandteile dieses Repositories stehen unter der [MIT-Lizenz](LICENSE).
+Die lizenzierte Nutzung ist auch für kommerzielle Zwecke erlaubt.
+
+Für enthaltene Drittanbieter-Skills und deren Dateien gelten die jeweiligen
+Originallizenzen (MIT oder Apache-2.0). Die Lizenztexte verbleiben in den
+entsprechenden Ordnern. Siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

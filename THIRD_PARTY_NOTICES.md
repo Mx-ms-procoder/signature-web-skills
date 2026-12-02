@@ -1,6 +1,6 @@
 # Third-party notices
 
-This bundle redistributes the following skills unchanged, each with its original license file
+This bundle redistributes the following skills, each with its original license file
 in its folder. Pinned upstream commits as of 2026-10-21.
 
 | Folder | Upstream | Author | License | Commit |
@@ -16,3 +16,7 @@ figures of public websites (October 2026); it contains no screenshots, code or a
 
 Note on `impeccable`: its launcher (`scripts/impeccable`, `impeccable.cmd`) downloads a
 self-contained binary on first run, as designed upstream.
+
+The Impeccable bundle includes [modern-screenshot](https://github.com/qq15725/modern-screenshot).
+Its MIT license and copyright notice are included in
+["skills/impeccable/scripts/modern-screenshot.LICENSE"](skills/impeccable/scripts/modern-screenshot.LICENSE).
